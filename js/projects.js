@@ -14,7 +14,7 @@ const PROJECTS = {
             },
             images: [
                 'assets/myprojects/Game1/academy_01.png',
-                'assets/myprojects/Game1/academy_V_01.mp4',     // วิดีโอ (ตรวจจากนามสกุลไฟล์)
+                { youtube: 'https://youtu.be/tNshQ1hzYJQ' },
                 'assets/myprojects/Game1/academy_02.png',
                 'assets/myprojects/Game1/academy_03.png',
                 'assets/myprojects/Game1/academy_04.png',
@@ -41,7 +41,7 @@ const PROJECTS = {
             },
             images: [
                 'assets/myprojects/Game2/climb_01.png',
-                'assets/myprojects/Game2/climb_V_01.mp4',  
+                { youtube: 'https://youtu.be/doZNWaIbSy8' }, 
                 'assets/myprojects/Game2/climb_02.png',
                 'assets/myprojects/Game2/climb_03.png'
             ],
@@ -63,7 +63,7 @@ const PROJECTS = {
             },
             images: [
                 'assets/myprojects/Game3/Chiikawarun_01.png',
-                'assets/myprojects/Game3/Chiikawarun_V_01.mp4',  
+                { youtube: 'https://youtu.be/23OHbkaHcU4' },
                 'assets/myprojects/Game3/Chiikawarun_04.png',
                 'assets/myprojects/Game3/Chiikawarun_03.png',
                 'assets/myprojects/Game3/Chiikawarun_02.png'
