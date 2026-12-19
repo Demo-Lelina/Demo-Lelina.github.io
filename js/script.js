@@ -148,6 +148,7 @@ const mVideo = ensureMediaEl('mVideo', 'video', {
 const mFrame = ensureMediaEl('mFrame', 'iframe', {
     title: 'Video',
     allow: 'accelerometer; encrypted-media; picture-in-picture',
+    referrerpolicy: 'strict-origin-when-cross-origin',
     allowfullscreen: ''
 });
 
@@ -1044,6 +1045,15 @@ function stopMedia() {
 
 }
 
+// รับได้ทั้งรหัสวิดีโอ และลิงก์ YouTube เต็ม ๆ
+function ytId(v) {
+
+    const m = String(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+
+    return m ? m[1] : String(v).trim();
+
+}
+
 function renderModal() {
 
     const p = PROJECTS[modalTab][modalIndex];
@@ -1069,7 +1079,11 @@ function renderModal() {
 
     } else {
 
-        mFrame.src = `https://www.youtube-nocookie.com/embed/${media.src}?rel=0`;
+        const origin = location.protocol.startsWith('http')
+            ? '&origin=' + encodeURIComponent(location.origin)
+            : '';
+
+        mFrame.src = `https://www.youtube.com/embed/${ytId(media.src)}?rel=0&playsinline=1${origin}`;
 
     }
 
