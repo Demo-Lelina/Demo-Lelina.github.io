@@ -503,33 +503,165 @@ $$('.tabs button').forEach(b => {
 
 
 /* ========================================
-   7. LOADING SCREEN
+   7. LOADING SCREEN (โหลดจริง)
 ======================================== */
 
-let p = 0;
+const LOAD_TIMEOUT = 15000;   // รอนานสุดกี่มิลลิวินาที ก่อนเข้าเว็บทั้งที่ยังไม่ครบ
+const MIN_SHOW = 600;         // แสดงหน้าโหลดอย่างน้อยกี่มิลลิวินาที (กันวูบเร็วเกิน)
 
-const t = setInterval(() => {
+const loadTasks = [];
+let loadedCount = 0;
+let loadForced = false;
 
-    p = Math.min(100, p + Math.ceil(Math.random() * 9));
+// เพิ่มงานโหลด 1 รายการ (setup เรียก done() เมื่อโหลดเสร็จหรือผิดพลาด)
+function addTask(setup) {
 
-    $('#barFill').style.width = p + '%';
+    loadTasks.push(new Promise(resolve => {
 
-    $('#loadTxt').textContent = `– LOADING ${p}% –`;
+        let finished = false;
 
-    if (p >= 100) {
+        const done = () => {
+            if (finished) return;
+            finished = true;
+            loadedCount++;
+            resolve();
+        };
 
-        clearInterval(t);
+        setup(done);
+
+    }));
+
+}
+
+// ภาพทุกรูปที่อยู่ในหน้า (ไม่รวมในหน้าต่างโปรเจกต์)
+$$('img').forEach(img => {
+
+    if (img.closest('#modal') || !img.getAttribute('src')) return;
+
+    addTask(done => {
+
+        if (img.complete) return done();
+
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+
+    });
+
+});
+
+// วิดีโอหน้า Home (ตัวแรกรอจนเล่นได้ ตัวอื่นรอข้อมูลเริ่มต้น)
+$$('#slides video').forEach((v, i) => {
+
+    addTask(done => {
+
+        const need = i === 0 ? 3 : 1;
+        const evt = i === 0 ? 'canplay' : 'loadedmetadata';
+
+        if (v.readyState >= need) return done();
+
+        v.addEventListener(evt, done, { once: true });
+        v.addEventListener('error', done, { once: true });
+        $$('source', v).forEach(s => s.addEventListener('error', done, { once: true }));
+
+    });
+
+});
+
+// ภาพปกและไอคอนของการ์ดโปรเจกต์ (6 ใบแรก)
+((typeof PROJECTS !== 'undefined' && PROJECTS.a) || []).slice(0, 6).forEach(proj => {
+
+    const srcs = [getCover(proj.images[0])];
+
+    (proj.tools || []).forEach(t => srcs.push(typeof t === 'string' ? t : t.src));
+
+    srcs.filter(Boolean).forEach(src => {
+
+        addTask(done => {
+
+            const im = new Image();
+
+            im.onload = im.onerror = done;
+            im.src = src;
+
+        });
+
+    });
+
+});
+
+// ภาพพื้นหลังของหน้า (ตรงกับ path ใน CSS)
+addTask(done => {
+
+    const im = new Image();
+
+    im.onload = im.onerror = done;
+    im.src = '/assets/images/bg.png';
+
+});
+
+// ฟอนต์
+addTask(done => {
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(done);
+    } else {
+        done();
+    }
+
+});
+
+// เหตุการณ์ load ของหน้าเว็บ
+addTask(done => {
+
+    if (document.readyState === 'complete') return done();
+
+    window.addEventListener('load', done, { once: true });
+
+});
+
+// หมดเวลา ให้เข้าเว็บเลย
+setTimeout(() => { loadForced = true; }, LOAD_TIMEOUT);
+
+// เลื่อนแถบโหลดตามจำนวนที่โหลดเสร็จจริง
+const loadStart = performance.now();
+let loadShown = 0;
+
+function loadStep(now) {
+
+    const total = loadTasks.length;
+    const allDone = loadForced || loadedCount >= total;
+    const waited = now - loadStart >= MIN_SHOW;
+
+    // โหลดไม่ครบหรือยังไม่ถึงเวลาขั้นต่ำ ให้ค้างไว้ที่ 99%
+    const target = allDone && waited
+        ? 100
+        : Math.min(99, total ? (loadedCount / total) * 100 : 0);
+
+    // ไล่ตัวเลขเข้าหาเป้าหมายแบบนุ่มนวล
+    if (loadShown < target) {
+        loadShown = Math.min(target, loadShown + Math.max(1.2, (target - loadShown) * 0.1));
+    }
+
+    const pct = Math.floor(loadShown);
+
+    $('#barFill').style.width = pct + '%';
+    $('#loadTxt').textContent = `– LOADING ${pct}% –`;
+
+    if (loadShown >= 100) {
 
         setTimeout(() => {
-
             $('#loader').classList.add('done');
-
         }, 300);
+
+        return;
 
     }
 
-}, 60);
+    requestAnimationFrame(loadStep);
 
+}
+
+requestAnimationFrame(loadStep);
 
 /* ========================================
    8. HOME SLIDES
