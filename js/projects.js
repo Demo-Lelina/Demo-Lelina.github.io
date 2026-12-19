@@ -98,28 +98,7 @@ const PROJECTS = {
             tags: ['gameplay', 'animation', '3d'],
         },
 
-        {
-            title: { en: "Border desk", th: 'บอร์เดอร์ เดสก์' },
-            desc: {
-                en: 'A border control simulation game where players take on the role of an immigration officer. Your job is to inspect documents, screen travelers, and identify suspicious details or irregularities to prevent unauthorized individuals and potential threats from entering the country. Can you spot every red flag and keep the nation safe?',
-                th: 'เกมจำลองบทบาทการเป็นเจ้าหน้าที่ตรวจคนเข้าเมือง ผู้เล่นมีหน้าที่ตรวจสอบเอกสาร คัดกรองผู้เดินทาง และสังเกตความผิดปกติหรือพิรุธต่าง ๆ เพื่อป้องกันไม่ให้บุคคลที่มีเจตนาไม่ดีหรือผู้ที่ไม่ได้รับอนุญาตลักลอบเข้าประเทศ คุณจะสามารถตรวจจับทุกความผิดปกติและรักษาความปลอดภัยของประเทศได้หรือไม่?'
-            },
-            info: {
-                en: 'Role: Developer · Solo game development',
-                th: 'บทบาท: นักพัฒนา ·  พัฒนาเกมคนเดียว'
-            },
-            images: [
-                'assets/myprojects/Game5/borderdesk_01.png',
-                'assets/myprojects/Game5/borderdesk_04.png',
-                'assets/myprojects/Game5/borderdesk_02.png',
-                'assets/myprojects/Game5/borderdesk_03.png'
-            ],
-            tools: [
-                { src: 'assets/images/icons/python.png',   name: 'Python' }
-            ],
-            tags: ['gameplay', 'ui'],
-        },
-        
+
         {
             title: { en: "F-117", th: 'เอฟ-117' },
             desc: {
@@ -164,6 +143,115 @@ const PROJECTS = {
             tags: ['3d'],
         },
 
+        {
+            title: { en: "The Ultimate", th: 'ท่าไม้ตาย' },
+            desc: {
+                en: 'Created character skill animations using Visual Effects (VFX) tools to enhance visual effects and bring special abilities to life in-game.',
+                th: 'สร้างแอนิเมชันการใช้ทักษะและความสามารถพิเศษของตัวละคร โดยใช้เครื่องมือ Visual Effects (VFX) เพื่อเพิ่มเอฟเฟกต์ภาพและสร้างความโดดเด่นให้กับการแสดงผลของสกิลภายในเกม'
+            },
+            info: {
+                en: 'Role: Developer · VFX Artist ',
+                th: 'บทบาท: นักพัฒนา ·  นักออกแบบเทคนิคพิเศษ'
+            },
+            images: [
+                'assets/myprojects/VFX1/vfx_roblox_01.png',
+                'assets/myprojects/VFX1/vfx_roblox_V_01.mp4',
+                'assets/myprojects/VFX1/vfx_roblox_02.png',
+                'assets/myprojects/VFX1/vfx_roblox_03.png'
+            ],
+            tools: [
+                { src: 'assets/images/icons/unity.png',   name: 'Unity' }
+            ],
+            tags: ['vfx'],
+        },
+
+        {
+            title: { en: "Border desk", th: 'บอร์เดอร์ เดสก์' },
+            desc: {
+                en: 'A border control simulation game where players take on the role of an immigration officer. Your job is to inspect documents, screen travelers, and identify suspicious details or irregularities to prevent unauthorized individuals and potential threats from entering the country. Can you spot every red flag and keep the nation safe?',
+                th: 'เกมจำลองบทบาทการเป็นเจ้าหน้าที่ตรวจคนเข้าเมือง ผู้เล่นมีหน้าที่ตรวจสอบเอกสาร คัดกรองผู้เดินทาง และสังเกตความผิดปกติหรือพิรุธต่าง ๆ เพื่อป้องกันไม่ให้บุคคลที่มีเจตนาไม่ดีหรือผู้ที่ไม่ได้รับอนุญาตลักลอบเข้าประเทศ คุณจะสามารถตรวจจับทุกความผิดปกติและรักษาความปลอดภัยของประเทศได้หรือไม่?'
+            },
+            info: {
+                en: 'Role: Developer · Solo game development',
+                th: 'บทบาท: นักพัฒนา ·  พัฒนาเกมคนเดียว'
+            },
+            images: [
+                'assets/myprojects/Game5/borderdesk_01.png',
+                'assets/myprojects/Game5/borderdesk_04.png',
+                'assets/myprojects/Game5/borderdesk_02.png',
+                'assets/myprojects/Game5/borderdesk_03.png'
+            ],
+            tools: [
+                { src: 'assets/images/icons/python.png',   name: 'Python' }
+            ],
+            tags: ['gameplay', 'ui'],
+        },
+        
+        {
+            title: { en: "Driver", th: 'เรียกรถ' },
+            desc: {
+                en: 'Designed UX/UI prototypes for the learner section of a driving school application, focusing on intuitive interface design, user-friendly navigation, and an accessible user experience.',
+                th: 'ออกแบบ UX/UI Prototype สำหรับแอปพลิเคชันในส่วนของผู้เรียนขับรถ โดยมุ่งเน้นการออกแบบหน้าจอและประสบการณ์การใช้งานให้เข้าใจง่าย สะดวกต่อการใช้งาน และตอบโจทย์ความต้องการของผู้เรียน'
+            },
+            info: {
+                en: 'Role: Developer · UX/UI Designer',
+                th: 'บทบาท: นักพัฒนา ·  ออกแบบประสบการณ์และส่วนติดต่อผู้ใช้'
+            },
+            images: [
+                'assets/myprojects/UX_UI1/driver_01.png',
+                'assets/myprojects/UX_UI1/driver_04.png',
+                'assets/myprojects/UX_UI1/driver_02.png',
+                'assets/myprojects/UX_UI1/driver_03.png'
+            ],
+            tools: [
+                { src: 'assets/images/icons/figma.png',   name: 'Figma' }
+            ],
+            tags: ['ui'],
+        },
+        
+        {
+            title: { en: "Sell id Game", th: 'ขายรหัสเกม' },
+            desc: {
+                en: 'Designed UX/UI prototypes for a gaming account and in-game item marketplace website, focusing on modern interface design, intuitive navigation, and a user-friendly shopping experience.',
+                th: 'ออกแบบ UX/UI Prototype สำหรับเว็บไซต์ซื้อขายไอดีและไอเท็มเกม โดยมุ่งเน้นการออกแบบหน้าตาเว็บไซต์ให้ทันสมัย ใช้งานง่าย และจัดวางองค์ประกอบต่าง ๆ ให้ผู้ใช้สามารถเลือกดูสินค้าและเข้าถึงข้อมูลได้อย่างสะดวก'
+            },
+            info: {
+                en: 'Role: Developer · UX/UI Designer',
+                th: 'บทบาท: นักพัฒนา ·  ออกแบบประสบการณ์และส่วนติดต่อผู้ใช้'
+            },
+            images: [
+                'assets/myprojects/UX_UI2/sellid_01.png',
+                'assets/myprojects/UX_UI2/sellid_02.png',
+                'assets/myprojects/UX_UI2/sellid_03.png',
+                'assets/myprojects/UX_UI2/sellid_04.png'
+            ],
+            tools: [
+                { src: 'assets/images/icons/figma.png',   name: 'Figma' }
+            ],
+            tags: ['ui'],
+        },
+        
+        {
+            title: { en: "Sell id Game 2", th: 'ขายรหัสเกม 2' },
+            desc: {
+                en: 'Designed UX/UI prototypes for a gaming account and in-game item marketplace website, focusing on modern interface design, intuitive navigation, and a user-friendly shopping experience.',
+                th: 'ออกแบบ UX/UI Prototype สำหรับเว็บไซต์ซื้อขายไอดีและไอเท็มเกม โดยมุ่งเน้นการออกแบบหน้าตาเว็บไซต์ให้ทันสมัย ใช้งานง่าย และจัดวางองค์ประกอบต่าง ๆ ให้ผู้ใช้สามารถเลือกดูสินค้าและเข้าถึงข้อมูลได้อย่างสะดวก'
+            },
+            info: {
+                en: 'Role: Developer · UX/UI Designer',
+                th: 'บทบาท: นักพัฒนา ·  ออกแบบประสบการณ์และส่วนติดต่อผู้ใช้'
+            },
+            images: [
+                'assets/myprojects/UX_UI3/sellid2_01.png',
+                'assets/myprojects/UX_UI3/sellid2_02.png',
+                'assets/myprojects/UX_UI3/sellid2_03.png'
+            ],
+            tools: [
+                { src: 'assets/images/icons/mobirise.png',   name: 'Mobirise' }
+            ],
+            tags: ['ui'],
+        },
+        
     ],
 
     // แท็บ EVENTS
@@ -191,5 +279,6 @@ const PERF_AXES = [
     { key: 'character', label: { en: 'Character', th: 'ตัวละคร' } },
     { key: '3d',        label: { en: '3D Model',  th: 'โมเดล 3D' } },
     { key: 'animation', label: { en: 'Animation', th: 'แอนิเมชัน' } },
-    { key: 'ui',        label: { en: 'UI',        th: 'ส่วนติดต่อผู้ใช้' } }
+    { key: 'ui',        label: { en: 'UI',        th: 'ส่วนติดต่อผู้ใช้' } },
+    { key: 'vfx',        label: { en: 'VFX',        th: 'เทคนิคพิเศษ' } }
 ];

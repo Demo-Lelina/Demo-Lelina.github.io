@@ -224,8 +224,10 @@ function perfData() {
         .slice(0, 5);
 
     return { total: list.length, tools, list };
-
+    
 }
+
+
 
 function perfRadar(axes, list, total) {
 
@@ -360,6 +362,71 @@ function renderPerf() {
 
 }
 
+// ชื่อโปรแกรมจากรายการ tools (รับได้ทั้งข้อความและ { src, name })
+function toolName(t) {
+
+    const src = typeof t === 'string' ? t : t.src;
+
+    return (typeof t === 'object' && t.name) ||
+        src.split('/').pop().replace(/\.[^.]+$/, '');
+
+}
+
+// เรียงโปรเจกต์ตามจำนวนงานของโปรแกรมที่ใช้ (คืนค่า { p, i } โดย i คือลำดับเดิมในข้อมูล)
+function sortByTool(list) {
+
+    // นับจำนวนโปรเจกต์ต่อโปรแกรม และจดลำดับที่พบครั้งแรก
+    const count = {};
+    const first = {};
+
+    list.forEach((p, i) => {
+
+        new Set((p.tools || []).map(toolName)).forEach(n => {
+
+            count[n] = (count[n] || 0) + 1;
+
+            if (!(n in first)) first[n] = i;
+
+        });
+
+    });
+
+    // โปรแกรมหลักของแต่ละโปรเจกต์ = โปรแกรมที่ถูกใช้มากที่สุดในงานนั้น
+    const mainTool = p => {
+
+        const names = (p.tools || []).map(toolName);
+
+        return names.sort((a, b) =>
+            count[b] - count[a] || first[a] - first[b]
+        )[0];
+
+    };
+
+    return list
+        .map((p, i) => ({ p, i, tool: mainTool(p) }))
+        .sort((x, y) => {
+
+            // ไม่มี tools ไว้ท้ายสุด
+            if (!x.tool || !y.tool) return !x.tool - !y.tool || x.i - y.i;
+
+            return count[y.tool] - count[x.tool]
+                || first[x.tool] - first[y.tool]
+                || x.i - y.i;
+
+        });
+
+}
+
+// ชื่อป้ายแท็กตามภาษา (ใช้ชื่อจาก PERF_AXES ถ้าไม่พบให้แสดงรหัสแท็กเดิม)
+function tagLabel(key) {
+
+    const axes = (typeof PERF_AXES !== 'undefined') ? PERF_AXES : [];
+    const a = axes.find(x => x.key === key);
+
+    return a ? a.label[lang] : key;
+
+}
+
 function renderGrid() {
 
     const isPerf = tab === 'b';
@@ -374,9 +441,10 @@ function renderGrid() {
     }
 
     const list = (typeof PROJECTS !== 'undefined' && PROJECTS[tab]) || [];
-    const shown = all ? list : list.slice(0, 6);
+    const ordered = sortByTool(list);
+    const shown = all ? ordered : ordered.slice(0, 6);
 
-    $('#grid').innerHTML = shown.map((p, i) => {
+    $('#grid').innerHTML = shown.map(({ p, i }) => {
 
         const cover = getCover(p.images[0]);
         const isVideo = getMedia(p.images[0]).type !== 'image';
@@ -386,6 +454,8 @@ function renderGrid() {
             typeof t === 'string' ? { src: t, name: '' } : t
         );
 
+        const tags = p.tags || [];
+        
         return `
         <button class="card" type="button" data-index="${i}">
 
@@ -394,9 +464,16 @@ function renderGrid() {
                 ${cover ? `<img src="${cover}" alt="" onerror="this.remove()">` : ''}
 
 
-                ${tools.length ? `
-                <div class="card-tools">
-                    ${tools.map(t => `<img src="${t.src}" alt="${t.name || ''}" title="${t.name || ''}" onerror="this.remove()">`).join('')}
+                ${tools.length || tags.length ? `
+                <div class="card-badges">
+                    ${tools.length ? `
+                    <div class="card-tools">
+                        ${tools.map(t => `<img src="${t.src}" alt="${t.name || ''}" title="${t.name || ''}" onerror="this.remove()">`).join('')}
+                    </div>` : ''}
+                    ${tags.length ? `
+                    <div class="card-tags">
+                        ${tags.map(k => `<span>${tagLabel(k)}</span>`).join('')}
+                    </div>` : ''}
                 </div>` : ''}
 
                 ${isVideo ? '<i class="play">▶</i>' : ''}
