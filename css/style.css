@@ -1095,15 +1095,6 @@ textarea {
    CARD TOOL ICONS (มุมขวาบนของภาพการ์ด)
 ======================================== */
 
-.card-tools {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 2;
-
-    display: flex;
-    gap: 6px;
-}
 
 .card-tools img {
     position: static;
@@ -1116,6 +1107,42 @@ textarea {
     border-radius: 6px;
     box-shadow: 0 0 10px black;
 }
+/* กล่องรวมไอคอนโปรแกรม + แท็ก (มุมขวาบนของภาพการ์ด) */
+.card-badges {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.card-tools {
+    display: flex;
+    gap: 6px;
+}
+
+/* แท็กอยู่ใต้ไอคอนโปรแกรม */
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 200px;
+}
+
+.card-tags span {
+    padding: 2px 8px;
+    font: 700 .85rem / 1.4 var(--f);
+    letter-spacing: .03em;
+    color: #fff;
+    background: rgba(17, 17, 17, .75);
+    border-radius: 20px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, .5);
+}
 
 @media (max-width: 720px) {
 
@@ -1127,6 +1154,25 @@ textarea {
     .card-tools img {
         width: 26px;
         height: 26px;
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .card-badges {
+        top: 6px;
+        right: 6px;
+    }
+
+    .card-tools img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .card-tags span {
+        font-size: .75rem;
+        padding: 1px 6px;
     }
 
 }
