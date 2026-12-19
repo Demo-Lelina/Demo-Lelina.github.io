@@ -1,0 +1,1193 @@
+
+/* ========================================
+   1. ROOT & VARIABLES
+======================================== */
+
+:root {
+    /* --bg: #c9dde0; */
+    background-image: url('/assets/images/bg.png');
+    --ink: #2b3a40;
+    --cyan: #1fb3d6;
+    --dark: #111;
+    --line: rgba(255, 255, 255, .85);
+
+    --h: 96px;
+
+    --f: 'Barlow Condensed', 'Noto Sans Thai', sans-serif;
+    --b: 'Barlow', 'Noto Sans Thai', sans-serif;
+}
+
+
+/* ========================================
+   2. RESET & GLOBAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: auto;
+    scroll-padding-top: var(--h);
+}
+
+body {
+    font-family: var(--b);
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+}
+
+a,
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    background: none;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* HIDE SCROLLBAR */
+html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE / Edge รุ่นเก่า */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none; /* Chrome / Edge / Safari */
+    width: 0;
+    height: 0;
+}
+
+/* ========================================
+   3. PLACEHOLDER
+======================================== */
+
+.ph {
+    position: relative;
+    /* background: repeating-linear-gradient(
+        45deg,
+        #b9ced2,
+        #b9ced2 12px,
+        #c4d7da 12px,
+        #c4d7da 24px
+    ); */
+    overflow: hidden;
+}
+
+.ph > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ph > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 700 1.1rem var(--f);
+    letter-spacing: .2em;
+    color: #6b8288;
+}
+
+.ph-logo {
+    width: min(560px, 70vw);
+    height: min(300px, 45vw);
+    background: none;
+    /* border: 2px dashed #7f979d; */
+    filter: invert(1);
+}
+
+
+/* ========================================
+   4. LOADING SCREEN
+======================================== */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+
+    background: linear-gradient(135deg, #e9f4f6, #bfd9de);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+
+    transition: opacity .6s;
+}
+
+#loader.done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bar {
+    width: min(820px, 80vw);
+    height: 12px;
+    border: 0;
+    border-left: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    padding: 2px 4px;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(
+        135deg,
+        var(--ink) 0 2px,
+        transparent 2px 4px
+    );
+}
+
+#loadTxt {
+    font: 600 .9rem var(--f);
+    letter-spacing: .1em;
+}
+
+#loader small {
+    position: absolute;
+    bottom: 40px;
+    font: 700 .8rem var(--f);
+}
+
+
+/* ========================================
+   5. HEADER & NAVIGATION
+======================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--h);
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 100px 0 80px;
+
+    color: #fff;
+    background: linear-gradient(#0008, #0003);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+
+    transition: background .3s, color .3s;
+}
+
+header.light {
+    background: rgba(201, 221, 224, .85);
+    color: #fff;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    right: 59px;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--line);
+}
+
+nav {
+    display: flex;
+    gap: 52px;
+}
+
+nav a {
+    font: 700 1.7rem var(--f);
+    padding: 6px 0;
+    border-bottom: 4px solid transparent;
+}
+
+nav a.on {
+    border-color: #fff;
+}
+
+
+/* ========================================
+   6. HEADER TOOLS
+======================================== */
+
+.tools {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.pill {
+    font: 700 1.4rem var(--f);
+    border: 2px solid #fff;
+    border-radius: 30px;
+    padding: 6px 44px;
+}
+
+.icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+#burger {
+    display: none;
+}
+
+
+/* ========================================
+   7. SOCIAL SIDEBAR
+======================================== */
+
+.social {
+    position: fixed;
+    right: 0;
+    top: var(--h);
+    bottom: 0;
+    width: 60px;
+    z-index: 15;
+
+    border-left: 1px solid var(--line);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding-top: 36px;
+
+    color: #fff;
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        #ffffff14 6px 12px
+    );
+}
+
+.social a {
+    font: 700 1.3rem var(--f);
+}
+
+
+/* ========================================
+   8. GENERAL SECTIONS
+======================================== */
+
+.full {
+    min-height: 100vh;
+    position: relative;
+}
+
+.pane {
+    padding: calc(var(--h) + 50px) 90px 80px 40px;
+
+    background: var(--bg);
+    background-image: repeating-linear-gradient(
+        135deg,
+        #fff1 0 2px,
+        transparent 2px 5px
+    );
+
+    /* border-top: 1px solid var(--line); */
+}
+
+.wrap {
+    max-width: 2230px;
+    margin: 0 auto;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+
+/* ========================================
+   9. TYPOGRAPHY
+======================================== */
+
+h2 {
+    font: 700 3.4rem var(--f);
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 1px 0 #6b828a;
+}
+
+p {
+    line-height: 1.7;
+    margin-bottom: 14px;
+    max-width: 62ch;
+}
+
+
+
+/* ========================================
+   HOME SECTION & FULLSCREEN SLIDES
+======================================== */
+
+#home {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+    background: #6c7f86;
+}
+
+/* Slides Container */
+
+.slides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Images & Videos */
+
+.slides img,
+.slides video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 0;
+    transition: opacity .6s;
+}
+
+/* Active Slide */
+
+.slides img.on,
+.slides video.on {
+    opacity: 1;
+}
+
+/* Home Content */
+
+.big,
+.dl,
+.pv,
+.brand,
+.scroll {
+    z-index: 2;
+}
+
+
+
+/* ========================================
+   11. DOWNLOAD BUTTONS
+======================================== */
+
+.dl {
+    position: absolute;
+    left: 80px;
+    bottom: 90px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dl > div {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    flex-direction: column;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font: 700 1.5rem var(--f);
+}
+
+.btn.dark {
+    background: var(--dark);
+    color: #fff;
+}
+
+.btn.sm {
+    font-size: 1.3rem;
+    padding: 14px 22px;
+}
+
+.btn b {
+    font: 400 .85rem var(--b);
+}
+
+.btn strong {
+    font: 700 1.8rem var(--f);
+}
+
+.btn.line {
+    border: 2px solid #fff;
+    color: #fff;
+    border-radius: 0;
+    padding: 8px 40px;
+    font-size: 1.6rem;
+}
+.btn:hover {
+    filter: invert(1);
+}
+
+
+/* ========================================
+   12. HOME SLIDE CONTROLS
+======================================== */
+
+.pv {
+    position: absolute;
+    right: 80px;
+    bottom: 20px;
+
+    font: 700 1.2rem var(--f);
+
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+}
+
+.pv button {
+    font-size: 1.5rem;
+    opacity: .7;
+}
+
+.pv button.on {
+    font-size: 1.9rem;
+    opacity: 1;
+    border-bottom: 3px solid #fff;
+}
+
+/* ========================================
+   VIDEO OVERLAY
+======================================== */
+
+.slides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Background Video */
+
+.slides video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Overlay Layer */
+#slides > .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   13. BRAND & SCROLL INDICATOR
+======================================== */
+
+.brand {
+    position: absolute;
+    right: 80px;
+    bottom: 70px;
+
+    width: min(400px, 40vw);
+    height: 90px;
+
+    border-color: #fff8;
+}
+
+.brand span {
+    color: #fff;
+}
+
+.scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    font: 700 1.2rem var(--f);
+    text-align: center;
+
+    padding: 0 16px;
+    background: #0005;
+}
+
+.scroll i {
+    display: block;
+    margin: 2px auto 4px;
+
+    border: 5px solid transparent;
+    border-top-color: #fff;
+
+    width: 0;
+    animation: bob 3.4s infinite;
+}
+
+
+/* ========================================
+   14. ANIMATIONS
+======================================== */
+
+@keyframes bob {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+/* ========================================
+   15. PHOTO & CONTENT
+======================================== */
+
+.ph-photo {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* ========================================
+   16. TABS
+======================================== */
+
+.tabs {
+    display: flex;
+    width: min(570px, 100%);
+    margin: 0 auto 24px;
+
+    border: 4px solid #fff;
+}
+
+.tabs button {
+    flex: 1;
+
+    font: 700 2rem var(--f);
+    padding: 6px;
+
+    background: #9fb5bb;
+    color: #fff;
+}
+
+.tabs button.on {
+    background: #fff;
+    color: #7d949b;
+}
+
+
+/* ========================================
+   17. CARD GRID
+======================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 18px;
+}
+
+.card {
+    position: relative;
+    background: #3b3b3b;
+    color: #fff;
+    box-shadow: 0 4px 18px #0002;
+
+    /* ค่อย ๆ ขยายและค่อย ๆ หดกลับ */
+    transition: transform .35s ease, box-shadow .35s ease;
+    will-change: transform;
+}
+
+.card .ph {
+    aspect-ratio: 16 / 9;
+}
+
+.card p {
+    margin: 0;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: scale(1.04);
+    box-shadow: 5px 10px 18px rgba(0, 0, 0, .35);
+    z-index: 2;   /* ให้การ์ดที่ขยายอยู่เหนือการ์ดข้างเคียง */
+}
+
+.more {
+    text-align: right;
+    margin-top: 14px;
+}
+
+
+/* ========================================
+   18. CONTACT FORM
+======================================== */
+
+form {
+    display: grid;
+    gap: 16px;
+}
+
+label span {
+    display: block;
+    font: 700 1.2rem var(--f);
+    margin-bottom: 4px;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    font: inherit;
+    padding: 10px 12px;
+
+    border: 2px solid #fff;
+    background: #ffffffaa;
+    color: var(--ink);
+}
+
+#formMsg {
+    min-height: 1.4em;
+    margin: 0;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   19. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *:not(.card) {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* ให้กราฟ Performance เล่นแอนิเมชันเสมอ */
+    .pf-fill  { transition: width 1s ease !important; }
+    .pf-arc   { transition: stroke-dashoffset 1s ease !important; }
+    .pf-shape { transition: transform .9s ease !important; }
+}
+
+
+/* ========================================
+   20. TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+
+    header {
+        padding: 0 80px 0 30px;
+    }
+
+    nav {
+        gap: 28px;
+    }
+
+    nav a {
+        font-size: 1.4rem;
+    }
+
+    .pill {
+        padding: 6px 24px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dl {
+        left: 30px;
+    }
+
+    .brand,
+    .pv {
+        right: 30px;
+    }
+}
+
+/* ========================================
+   FIT SECTIONS TO VIEWPORT
+======================================== */
+
+.full {
+    min-height: 100vh;
+    min-height: 100dvh;   /* ใช้ความสูงจอจริง ไม่รวมแถบเบราว์เซอร์ที่เลื่อนเข้าออก */
+}
+
+@media (min-width: 721px) {
+
+    .pane {
+        display: flex;
+        align-items: center;
+        padding: calc(var(--h) + 24px) 90px 40px 40px;
+    }
+
+    .pane > .wrap {
+        width: 100%;
+    }
+
+    /* ความสูงรูปการ์ดปรับตามความสูงจอ เพื่อให้ 2 แถวพอดีจอ */
+    #projects .card .ph {
+        aspect-ratio: auto;
+        height: max(110px, calc((100vh - 410px) / 2));
+    }
+
+}
+
+/* ========================================
+   PROJECT MODAL
+======================================== */
+
+.btn[hidden] { display: none; }
+
+.card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    text-align: left;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(17, 20, 22, .88);
+}
+
+.modal[hidden] { display: none; }
+
+.modal-box {
+    width: min(1030px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #e5e5e5;
+    padding: 14px 14px 22px;
+}
+
+.modal-img {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: repeating-linear-gradient(45deg, #b9ced2, #b9ced2 12px, #c4d7da 12px, #c4d7da 24px);
+    box-shadow: 0px 5px 10px black;
+}
+
+.modal-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.m-ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 700 1.1rem var(--f);
+    letter-spacing: .2em;
+    color: #6b8288;
+}
+
+.m-close,
+.m-arrow {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    /* background: rgba(17, 17, 17, .8); */
+    color: #fff;
+    text-shadow: 0px 4px 10px black;
+}
+
+.m-close {
+    top: 0;
+    right: 0;
+    width: 58px;
+    height: 58px;
+    font-size: 1.8rem;
+}
+
+.m-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 72px;
+    font: 700 6rem / 1 var(--f);
+}
+
+.m-arrow.prev { left: 0; }
+.m-arrow.next { right: 0; }
+.m-arrow[hidden], .m-count[hidden] { display: none; }
+
+/* .m-close:hover, */
+/* .m-arrow:hover {  } */
+
+.m-count {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    padding: 2px 10px;
+    font: 700 1.1rem var(--f);
+    color: #fff;
+    background: rgba(17, 17, 17, .8);
+}
+
+.modal-text { padding: 16px 4px 0; }
+
+.modal-text h3 {
+    font: 700 2.2rem var(--f);
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.modal-text p { color: #333; max-width: none; }
+.m-info { font-size: .9rem; color: #777; margin-top: 10px; }
+
+@media (max-width: 720px) {
+    .modal { padding: 12px; }
+    .m-arrow { width: 40px; height: 56px; font-size: 2.2rem; }
+    .m-close { width: 44px; height: 44px; font-size: 1.4rem; }
+    .modal-text h3 { font-size: 1.7rem; }
+}
+
+
+/* ========================================
+   21. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 720px) {
+
+    :root {
+        --h: 64px;
+    }
+
+    /* Header */
+
+    header {
+        padding: 0 16px;
+    }
+
+    #burger {
+        display: grid;
+        gap: 5px;
+        width: 32px;
+    }
+
+    #burger i {
+        height: 3px;
+        background: #fff;
+    }
+
+    /* Navigation */
+
+    nav {
+        position: fixed;
+        top: var(--h);
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        gap: 0;
+
+        background: #1d2a2ff0;
+
+        transform: translateY(-130%);
+        transition: transform .3s;
+
+        z-index: -1;
+    }
+
+    nav.open {
+        transform: none;
+    }
+
+    nav a {
+        padding: 18px 24px;
+        border: 0;
+        border-bottom: 1px solid #fff3;
+    }
+
+    /* Header Tools */
+
+    .tools {
+        gap: 10px;
+    }
+
+    .pill {
+        font-size: 1.1rem;
+        padding: 4px 14px;
+    }
+
+    .icon {
+        font-size: 1.7rem;
+    }
+
+    /* Social Sidebar */
+
+    .social {
+        width: 36px;
+        gap: 14px;
+        padding-top: 20px;
+    }
+
+    /* Content Sections */
+
+    .pane {
+        padding: calc(var(--h) + 30px) 52px 60px 16px;
+    }
+
+    .two,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Home */
+
+    #home {
+        min-height: 100svh;
+        height: 100svh;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .slides {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .slides img,
+    .slides video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Home Text */
+
+    .big {
+        bottom: 260px;
+    }
+
+    .dl {
+        left: 16px;
+        bottom: 70px;
+    }
+
+    .pv {
+        right: 52px;
+        bottom: 230px;
+    }
+
+    .brand {
+        right: 52px;
+        bottom: 70px;
+        width: 44vw;
+        height: 60px;
+    }
+}
+/* ========================================
+   MODAL FIX (วางไว้ท้ายสุดของไฟล์)
+======================================== */
+
+#modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px !important;
+    background: rgba(17, 20, 22, .88) !important;
+}
+
+#modal[hidden] {
+    display: none !important;
+}
+
+#modal .modal-box {
+    width: min(1030px, 100%) !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+}
+
+.modal-img [hidden] { display: none; }
+
+.modal-img video,
+.modal-img iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+}
+
+.modal-img video { object-fit: contain; }
+
+/* ให้ลูกศร ปุ่มปิด และเลขหน้า อยู่เหนือวิดีโอเสมอ */
+.m-arrow, .m-close, .m-count { z-index: 2; }
+
+/* ========================================
+   CARD TOOL ICONS (มุมขวาบนของภาพการ์ด)
+======================================== */
+
+.card-tools {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+
+    display: flex;
+    gap: 6px;
+}
+
+.card-tools img {
+    position: static;
+    inset: auto;
+    width: 102px;
+    height: 32px;
+    padding: 4px;
+    object-fit: contain;
+    background: rgb(255 255 255 / 70%);
+    border-radius: 6px;
+    box-shadow: 0 0 10px black;
+}
+
+@media (max-width: 720px) {
+
+    .card-tools {
+        top: 6px;
+        right: 6px;
+    }
+
+    .card-tools img {
+        width: 26px;
+        height: 26px;
+    }
+
+}
+
+/* ========================================
+   PERFORMANCE TAB
+======================================== */
+
+.grid[hidden],
+.perf[hidden],
+.more[hidden] { display: none; }
+
+.perf {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    grid-template-areas:
+        "head  head"
+        "bars  radar"
+        "donut radar";
+    gap: 16px 24px;
+    align-items: start;
+}
+
+.pf-head { grid-area: head; display: flex; align-items: baseline; gap: 14px; color: #fff; text-shadow: 0 1px 0 #6b828a; }
+.pf-head strong { font: 700 3.6rem / 1 var(--f); }
+.pf-head span { font: 700 1.4rem var(--f); }
+
+.pf-card { background: rgba(255, 255, 255, .88); color: #222; padding: 14px 20px; }
+.pf-card h3 { font: 700 1.3rem var(--f); margin-bottom: 10px; color: #111; }
+
+.pf-bars { grid-area: bars; }
+.pf-donut-card { grid-area: donut; }
+.pf-radar-card { grid-area: radar; align-self: stretch; display: flex; flex-direction: column; }
+
+/* กราฟแท่ง */
+.pf-row { margin-bottom: 10px; }
+.pf-row b { display: block; font: 700 1.05rem var(--f); margin-bottom: 2px; }
+.pf-track { position: relative; height: 26px; background: #eee; border-radius: 3px; overflow: hidden; }
+.pf-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 3px; transition: width 1s ease; }
+.pf-track span { position: absolute; right: 10px; top: 0; line-height: 26px; font: 700 .9rem var(--f); color: #111; }
+
+/* กราฟวงกลม */
+.pf-donuts { display: flex; gap: 14px; justify-content: space-around; flex-wrap: wrap; }
+.pf-donut { width: 84px; text-align: center; }
+.pf-donut svg { display: block; width: 100%; }
+.pf-donut b { display: block; margin-top: 2px; font: 700 .95rem var(--f); }
+.pf-donut text { font: 700 17px var(--f); fill: #111; }
+.pf-ring { fill: none; stroke: #eee; stroke-width: 12; }
+.pf-arc { fill: none; stroke-width: 12; transition: stroke-dashoffset 1s ease; }
+
+/* กราฟเรดาร์ */
+.pf-radar-card svg { width: 100%; max-height: 100%; flex: 1; margin-top: -4vw; }
+.pf-ring-poly { fill: none; stroke: #000000; stroke-width: 1; }
+.pf-ring-out { fill: #f4f1fb; }
+.pf-spoke { stroke: #bbbbbb; stroke-width: 1; }
+.pf-shape { fill: rgba(255, 255, 255, 0.35); stroke: #000000; stroke-width: 2; transform: scale(0); transform-origin: 210px 170px; transition: transform .9s ease; }
+.pf-shape.on { transform: scale(1); }
+.pf-radar-card text { font: 700 14px var(--f); fill: #222;  }
+.pf-track em { font-style: normal; }
+
+@media (max-width: 720px) {
+    .perf { grid-template-columns: 1fr; grid-template-areas: "head" "bars" "donut" "radar"; }
+    .pf-head strong { font-size: 2.8rem; }
+}
