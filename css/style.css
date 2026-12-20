@@ -1237,3 +1237,32 @@ textarea {
     .perf { grid-template-columns: 1fr; grid-template-areas: "head" "bars" "donut" "radar"; }
     .pf-head strong { font-size: 2.8rem; }
 }
+
+/* ========================================
+   SECTION REVEAL (จาง + เลื่อนขึ้น ทุกครั้งที่เข้าหัวข้อ)
+======================================== */
+
+/* ซ่อนไว้เฉพาะเมื่อ JS ทำงาน (ถ้า JS ไม่ทำงาน เนื้อหาจะแสดงปกติ) */
+.reveal-on .pane .wrap > * {
+    opacity: 0;
+    transform: translateY(480px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.reveal-on .pane.in .wrap > * {
+    opacity: 1;
+    transform: none;
+}
+
+/* ชิ้นส่วนในหัวข้อเข้าทีละชิ้น */
+.reveal-on .pane.in .wrap > :nth-child(1) { transition-delay: .05s; }
+.reveal-on .pane.in .wrap > :nth-child(2) { transition-delay: .2s; }
+.reveal-on .pane.in .wrap > :nth-child(3) { transition-delay: .35s; }
+.reveal-on .pane.in .wrap > :nth-child(4) { transition-delay: .5s; }
+
+/* ให้เล่นแอนิเมชันเสมอ แม้ระบบตั้งลดการเคลื่อนไหว */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on .pane .wrap > * {
+        transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1) !important;
+    }
+}

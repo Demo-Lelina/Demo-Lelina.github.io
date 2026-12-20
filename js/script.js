@@ -937,6 +937,40 @@ $$('section').forEach(s => {
 
 });
 
+/* ========================================
+   10.5 SECTION REVEAL
+======================================== */
+
+document.documentElement.classList.add('reveal-on');
+
+const panes = $$('.pane');
+
+// เข้าหัวข้อ: เมื่อหัวข้อเข้ามาอยู่แถบกลางจอ ให้เล่นแอนิเมชัน
+const revealIn = new IntersectionObserver(
+
+    es => es.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in');
+    }),
+
+    { rootMargin: '-35% 0px -35% 0px' }
+
+);
+
+// ออกจากจอจนหมด: รีเซ็ต เพื่อให้เล่นใหม่ในครั้งถัดไป
+const revealOut = new IntersectionObserver(
+
+    es => es.forEach(e => {
+        if (!e.isIntersecting) e.target.classList.remove('in');
+    }),
+
+    { threshold: 0 }
+
+);
+
+panes.forEach(s => {
+    revealIn.observe(s);
+    revealOut.observe(s);
+});
 
 /* ========================================
    11. BACKGROUND MUSIC
