@@ -1242,16 +1242,18 @@ textarea {
    SECTION REVEAL (จาง + เลื่อนขึ้น ทุกครั้งที่เข้าหัวข้อ)
 ======================================== */
 
-/* ซ่อนไว้เฉพาะเมื่อ JS ทำงาน (ถ้า JS ไม่ทำงาน เนื้อหาจะแสดงปกติ) */
+/* สถานะเริ่มต้น: ซ่อนไว้เฉพาะเมื่อ JS ทำงาน และรีเซ็ตทันที ไม่มีแอนิเมชัน */
 .reveal-on .pane .wrap > * {
     opacity: 0;
     transform: translateY(480px);
-    transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
+    transition: none;
 }
 
+/* เข้าหัวข้อ: เล่นแอนิเมชัน */
 .reveal-on .pane.in .wrap > * {
     opacity: 1;
     transform: none;
+    transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
 }
 
 /* ชิ้นส่วนในหัวข้อเข้าทีละชิ้น */
@@ -1262,7 +1264,7 @@ textarea {
 
 /* ให้เล่นแอนิเมชันเสมอ แม้ระบบตั้งลดการเคลื่อนไหว */
 @media (prefers-reduced-motion: reduce) {
-    .reveal-on .pane .wrap > * {
+    .reveal-on .pane.in .wrap > * {
         transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1) !important;
     }
 }

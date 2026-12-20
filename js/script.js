@@ -952,7 +952,7 @@ const revealIn = new IntersectionObserver(
         if (e.isIntersecting) e.target.classList.add('in');
     }),
 
-    { rootMargin: '-80% 0px -80% 0px' }
+    { rootMargin: '-85% 0px -85% 0px' }
 
 );
 
@@ -963,7 +963,7 @@ const revealOut = new IntersectionObserver(
         if (!e.isIntersecting) e.target.classList.remove('in');
     }),
 
-    { threshold: 0 }
+    { rootMargin: '-8px 0px -8px 0px', threshold: 0 }
 
 );
 
